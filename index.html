@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ma liste de tâches</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Ma liste de tâches</h1>
+
+    <form data-testid="task-form" novalidate>
+      <label for="task-input">Nouvelle tâche</label>
+      <div class="row">
+        <input id="task-input" type="text" data-testid="task-input" autocomplete="off" aria-describedby="error-message">
+        <button type="submit" data-testid="add-button">Ajouter</button>
+      </div>
+      <p id="error-message" class="error" data-testid="error-message" role="alert" hidden></p>
+    </form>
+
+    <p class="count" data-testid="remaining-count" aria-live="polite"></p>
+    <p class="empty" data-testid="empty-state" hidden>Aucune tâche pour le moment</p>
+    <ul data-testid="task-list" aria-label="Liste des tâches"></ul>
+  </main>
+  <script src="src/taskStore.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
